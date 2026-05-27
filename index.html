@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keyrus × Comfama — Catálogo de desarrollos · SAP Cloud Application Studio</title>
+<meta name="description" content="Resumen interactivo de los desarrollos implementados sobre SAP Cloud for Customer mediante SAP Cloud Application Studio para Comfama por Keyrus.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230d1b2a'/%3E%3Crect x='35' y='35' width='30' height='30' fill='%23e6a23c'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- =========================== SIDEBAR =========================== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark"></span>Keyrus × Comfama
+      <small>Y9V636NKY · v1.00 · p34</small>
+    </div>
+
+    <nav class="nav" aria-label="Navegación de secciones">
+      <a href="#overview">Resumen<span class="count">01</span></a>
+      <a href="#architecture">Arquitectura<span class="count">02</span></a>
+      <div class="nav-section">Modelo de datos</div>
+      <a href="#bos">Business Objects<span class="count">14</span></a>
+      <a href="#xbos">Extensiones xBO<span class="count">10</span></a>
+      <div class="nav-section">Comportamiento</div>
+      <a href="#absl">Lógica ABSL<span class="count">59</span></a>
+      <a href="#comm">Integraciones<span class="count">8</span></a>
+      <div class="nav-section">UI &amp; Config</div>
+      <a href="#ec">Embedded Components<span class="count">11</span></a>
+      <a href="#uichanges">Cambios pantalla SAP<span class="count">56</span></a>
+      <a href="#codelists">Code Lists<span class="count">7</span></a>
+      <a href="#ds">Data Sources<span class="count">6</span></a>
+    </nav>
+
+    <div class="sidebar-foot">
+      Compilado: 1302_FP15<br>
+      Base: SAP_LEAP 2505 SP01<br>
+      DU: FOUNDATION
+    </div>
+  </aside>
+
+  <!-- =========================== MAIN =========================== -->
+  <main class="main">
+
+    <!-- ----------- HERO ----------- -->
+    <section id="overview" class="hero reveal">
+      <div class="eyebrow">SAP Cloud Application Studio · Solución partner</div>
+      <h1>
+        Catálogo de <em>desarrollos</em> <span class="underline">en SAP Cloud for Customer</span>
+      </h1>
+      <p class="lede">
+        Resumen interactivo de la solución <strong>Keyrus-Comfama1</strong>: un paquete de
+        extensiones sobre SAP C4C que cubre el flujo comercial completo
+        —cliente, oportunidad, oferta, contrato, factura y servicio—
+        con sincronización delta hacia el ERP, control de duplicidad de clientes,
+        facturación electrónica y trazabilidad de cada cambio.
+      </p>
+
+      <dl id="meta-grid" class="meta"></dl>
+    </section>
+
+    <!-- ----------- METRICS ----------- -->
+    <div id="metrics" class="metrics reveal"></div>
+
+    <!-- ----------- ARCHITECTURE ----------- -->
+    <section id="architecture" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="num">02 — Arquitectura</div>
+          <h2>Una <em>solución</em> en tres planos</h2>
+        </div>
+        <p class="blurb">
+          Modelo de datos propio + extensiones a los BOs estándar, atravesados por scripts ABSL
+          que orquestan validaciones, sincronizaciones y llamadas a sistemas externos.
+        </p>
+      </div>
+
+      <div class="arch">
+        <svg viewBox="0 0 980 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de arquitectura de la solución">
+          <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#9aa9bd"/>
+            </marker>
+            <style>
+              .lbl-l{ font: 11px "JetBrains Mono", monospace; fill: #9aa9bd; letter-spacing:.15em; text-transform: uppercase;}
+              .lbl-t{ font: 600 14px "Inter Tight", sans-serif; fill: #f4ecd8;}
+              .lbl-s{ font: 11px "Inter Tight", sans-serif; fill: #c8bfa6;}
+              .lyr{ fill: #11243a; stroke: #2a4365;}
+              .box{ fill: #18324f; stroke: #2a4365;}
+              .pill{ fill: #0d1b2a; stroke: #e6a23c;}
+              .pill-t{ font: 11px "JetBrains Mono", monospace; fill: #e6a23c; letter-spacing: .1em;}
+              .arrow{ stroke: #6c7c95; stroke-width: 1.2; fill: none; marker-end: url(#arrow);}
+              .arrow-acc{ stroke: #e6a23c; stroke-width: 1.4; fill: none; marker-end: url(#arrow);}
+            </style>
+          </defs>
+
+          <!-- Layer: UI -->
+          <rect class="lyr" x="20" y="20" width="940" height="110" rx="2"/>
+          <text class="lbl-l" x="36" y="44">UI · Pantallas C4C extendidas</text>
+          <rect class="box" x="36" y="58" width="160" height="56" rx="2"/>
+          <text class="lbl-t" x="116" y="80" text-anchor="middle">Customer</text>
+          <text class="lbl-s" x="116" y="98" text-anchor="middle">+ NIT, ERP, flags</text>
+          <rect class="box" x="208" y="58" width="160" height="56" rx="2"/>
+          <text class="lbl-t" x="288" y="80" text-anchor="middle">Opportunity</text>
+          <text class="lbl-s" x="288" y="98" text-anchor="middle">+ Inversiones, fase</text>
+          <rect class="box" x="380" y="58" width="160" height="56" rx="2"/>
+          <text class="lbl-t" x="460" y="80" text-anchor="middle">Customer Quote</text>
+          <text class="lbl-s" x="460" y="98" text-anchor="middle">+ EC Estado Aseg.</text>
+          <rect class="box" x="552" y="58" width="160" height="56" rx="2"/>
+          <text class="lbl-t" x="632" y="80" text-anchor="middle">Contract</text>
+          <text class="lbl-s" x="632" y="98" text-anchor="middle">+ Otrosí, Pedidos</text>
+          <rect class="box" x="724" y="58" width="220" height="56" rx="2"/>
+          <text class="lbl-t" x="834" y="80" text-anchor="middle">Service Request / Activity</text>
+          <text class="lbl-s" x="834" y="98" text-anchor="middle">+ contactabilidad</text>
+
+          <!-- Layer: BOs custom -->
+          <rect class="lyr" x="20" y="150" width="940" height="170" rx="2"/>
+          <text class="lbl-l" x="36" y="174">Modelo custom · 14 Business Objects</text>
+
+          <rect class="box" x="36" y="190" width="140" height="46" rx="2"/>
+          <text class="lbl-t" x="106" y="218" text-anchor="middle">ZConstantes</text>
+          <rect class="box" x="184" y="190" width="170" height="46" rx="2"/>
+          <text class="lbl-t" x="269" y="218" text-anchor="middle">CustomerDuplicateValidator</text>
+          <rect class="box" x="362" y="190" width="170" height="46" rx="2"/>
+          <text class="lbl-t" x="447" y="218" text-anchor="middle">CustomerMergeHelper</text>
+          <rect class="box" x="540" y="190" width="140" height="46" rx="2"/>
+          <text class="lbl-t" x="610" y="218" text-anchor="middle">CustomerInvoice</text>
+          <rect class="box" x="688" y="190" width="120" height="46" rx="2"/>
+          <text class="lbl-t" x="748" y="218" text-anchor="middle">Holidays</text>
+          <rect class="box" x="816" y="190" width="128" height="46" rx="2"/>
+          <text class="lbl-t" x="880" y="218" text-anchor="middle">ZJob</text>
+
+          <rect class="box" x="36" y="248" width="170" height="46" rx="2"/>
+          <text class="lbl-t" x="121" y="276" text-anchor="middle">FaseVentasOpp</text>
+          <rect class="box" x="214" y="248" width="200" height="46" rx="2"/>
+          <text class="lbl-t" x="314" y="276" text-anchor="middle">EstadoAseguramientoCQ</text>
+          <rect class="box" x="422" y="248" width="160" height="46" rx="2"/>
+          <text class="lbl-t" x="502" y="276" text-anchor="middle">Contactabilidad</text>
+          <rect class="box" x="590" y="248" width="160" height="46" rx="2"/>
+          <text class="lbl-t" x="670" y="276" text-anchor="middle">TaskHistory</text>
+          <rect class="box" x="758" y="248" width="186" height="46" rx="2"/>
+          <text class="lbl-t" x="851" y="276" text-anchor="middle">ReglaTipoAtencion · NotesHistory</text>
+
+          <!-- Layer: ABSL -->
+          <rect class="lyr" x="20" y="340" width="560" height="80" rx="2"/>
+          <text class="lbl-l" x="36" y="364">Lógica · 59 scripts ABSL</text>
+          <rect class="pill" x="36" y="378" width="120" height="28" rx="14"/>
+          <text class="pill-t" x="96" y="396" text-anchor="middle">BEFORESAVE</text>
+          <rect class="pill" x="164" y="378" width="116" height="28" rx="14"/>
+          <text class="pill-t" x="222" y="396" text-anchor="middle">VALIDATION</text>
+          <rect class="pill" x="288" y="378" width="96" height="28" rx="14"/>
+          <text class="pill-t" x="336" y="396" text-anchor="middle">ACTION</text>
+          <rect class="pill" x="392" y="378" width="118" height="28" rx="14"/>
+          <text class="pill-t" x="451" y="396" text-anchor="middle">AFTERMODIFY</text>
+          <rect class="pill" x="518" y="378" width="56" height="28" rx="14"/>
+          <text class="pill-t" x="546" y="396" text-anchor="middle">BAdI</text>
+
+          <!-- Layer: External -->
+          <rect class="lyr" x="600" y="340" width="360" height="160" rx="2"/>
+          <text class="lbl-l" x="616" y="364">Sistemas externos · vía 8 escenarios</text>
+
+          <rect class="box" x="616" y="378" width="160" height="36" rx="2"/>
+          <text class="lbl-t" x="696" y="402" text-anchor="middle">SAP ERP</text>
+          <rect class="box" x="784" y="378" width="160" height="36" rx="2"/>
+          <text class="lbl-t" x="864" y="402" text-anchor="middle">SAP CPI</text>
+          <rect class="box" x="616" y="422" width="160" height="36" rx="2"/>
+          <text class="lbl-t" x="696" y="446" text-anchor="middle">DIAN / Carvajal</text>
+          <rect class="box" x="784" y="422" width="160" height="36" rx="2"/>
+          <text class="lbl-t" x="864" y="446" text-anchor="middle">API Delta (OAuth)</text>
+          <rect class="box" x="616" y="466" width="328" height="28" rx="2"/>
+          <text class="lbl-t" x="780" y="485" text-anchor="middle">Merge externo · CRM Relations</text>
+
+          <!-- Arrows between layers -->
+          <path class="arrow" d="M460 114 V 188"/>
+          <path class="arrow" d="M116 114 V 188"/>
+          <path class="arrow" d="M632 114 V 188"/>
+          <path class="arrow" d="M288 114 V 188"/>
+          <path class="arrow" d="M834 114 V 244"/>
+
+          <path class="arrow-acc" d="M460 234 V 340"/>
+          <path class="arrow-acc" d="M580 380 H 612"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ----------- CUSTOM BOs ----------- -->
+    <section id="bos" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="num">03 — Modelo propio</div>
+          <h2>14 Business Objects <em>creados desde cero</em></h2>
+        </div>
+        <p class="blurb">
+          Tablas y agregados específicos del negocio Comfama: configuración, historial de cambios,
+          duplicidad de clientes, facturación electrónica, calendario, jobs masivos.
+        </p>
+      </div>
+      <div id="bos-grid" class="cards"></div>
+    </section>
+
+    <!-- ----------- xBOs ----------- -->
+    <section id="xbos" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="num">04 — Extensiones</div>
+          <h2>10 BOs estándar <em>enriquecidos</em></h2>
+        </div>
+        <p class="blurb">
+          Campos, nodos y acciones añadidos a los Business Objects de C4C
+          (Customer, Opportunity, CustomerQuote, Contract, ServiceRequest, Activity, BusinessPartner…).
+        </p>
+      </div>
+      <div id="xbo-grid" class="cards"></div>
+    </section>
+
+    <!-- ----------- ABSL ----------- -->
+    <section id="absl" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="num">05 — Comportamiento</div>
+          <h2>59 scripts <em>ABSL</em> en producción</h2>
+        </div>
+        <p class="blurb">
+          Eventos BeforeSave, Validation OnSave, AfterModify y Actions ejecutados por el motor de
+          SAP Cloud Application Studio (59 archivos <code>.absl</code>, agrupados aquí en
+          entradas lógicas por funcionalidad).
+        </p>
+      </div>
+
+      <div id="absl-filters" class="filters"></div>
+      <div id="absl-grid" class="cards"></div>
+    </section>
+
+    <!-- ----------- COMM SCENARIOS ----------- -->
+    <section id="comm" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="num">06 — Integraciones</div>
+          <h2>8 escenarios de <em>comunicación</em></h2>
+        </div>
+        <p class="blurb">
+          Web services SOAP y REST hacia ERP, CPI, sistemas Delta (OAuth/JWT),
+          facturación electrónica DIAN/Carvajal y servicios de fusión de clientes.
+        </p>
+      </div>
+      <div id="comm-grid" class="cards"></div>
+    </section>
+
+    <!-- ----------- EMBEDDED COMPONENTS ----------- -->
+    <section id="ec" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="num">07 — UI</div>
+          <h2>11 <em>Embedded Components</em></h2>
+        </div>
+        <p class="blurb">
+          Componentes UI propios que se insertan en pantallas estándar de C4C:
+          tabs adicionales, listas, históricos y panels personalizados.
+        </p>
+      </div>
+      <div id="ec-grid" class="cards"></div>
+    </section>
+
+    <!-- ----------- UI CHANGES ----------- -->
+    <section id="uichanges" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="num">08 — Adaptaciones</div>
+          <h2>56 cambios sobre pantallas <em>SAP</em></h2>
+        </div>
+        <p class="blurb">
+          Transacciones de personalización que añaden campos, condiciones de visibilidad,
+          acciones y componentes a las pantallas estándar.
+        </p>
+      </div>
+      <div class="table-wrap">
+        <table class="t">
+          <thead><tr><th>Tipo de cambio</th><th style="text-align:right">N°</th><th>Propósito</th></tr></thead>
+          <tbody id="uichanges-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ----------- CODELISTS ----------- -->
+    <section id="codelists" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="num">09 — Listas de códigos</div>
+          <h2>7 <em>Code Lists</em> de negocio</h2>
+        </div>
+        <p class="blurb">
+          Catálogos personalizados que alimentan los campos de extensión: estados,
+          tipos de factura, bloqueos, configuración técnica.
+        </p>
+      </div>
+      <div class="table-wrap">
+        <table class="t">
+          <thead><tr><th>ID</th><th>Descripción</th><th>Valores</th></tr></thead>
+          <tbody id="codelist-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ----------- DATA SOURCES ----------- -->
+    <section id="ds" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="num">10 — Reporting</div>
+          <h2>6 <em>Data Sources</em> analíticos</h2>
+        </div>
+        <p class="blurb">
+          Fuentes de datos creadas para Reports y Analytics dentro de C4C —
+          alimentan los reportes operativos de seguimiento.
+        </p>
+      </div>
+      <div class="table-wrap">
+        <table class="t">
+          <thead><tr><th>Nombre</th><th>Propósito</th></tr></thead>
+          <tbody id="ds-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ----------- FOOTER ----------- -->
+    <footer class="foot">
+      <div>Generado a partir del paquete v34 · solución Y9V636NKY</div>
+      <div>Keyrus · Geordan Amezquita</div>
+    </footer>
+
+  </main>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
